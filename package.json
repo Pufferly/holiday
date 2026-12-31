@@ -1,0 +1,27 @@
+{
+	"name": "@pufferly/holiday",
+	"version": "1.0.0",
+	"private": true,
+	"author": "Pufferly",
+	"license": "SEE LICENSE IN LICENSE",
+	"repository": "github:Pufferly/holiday",
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"prepare": "tsc -p tsconfig.build.json",
+		"check": "tsc -p .",
+		"test": "vitest run"
+	},
+	"devDependencies": {
+		"typescript": "^5.8.2",
+		"vitest": "^3.2.7"
+	}
+}
