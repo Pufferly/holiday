@@ -1,8 +1,15 @@
 export type { Cap, CapCard, CapSize } from "./cap.interface.ts";
 export type { HolidayClock } from "./dates.util.ts";
 export type * from "./holiday.interface.ts";
+export type { EffectProgress, Particle } from "./particles.util.ts";
 export type { CapPiece, PieceCard, PlacedPiece } from "./pieces.interface.ts";
+export type { HolidayStyle } from "./styles.constant.ts";
+export type { PlacedCap, ShownEffect } from "./styles.util.ts";
 export { capOf, softStart } from "./cap.util.ts";
+export { channelsOf, colorsIn, darken, isDeep, isReadable, lighten, mixColors, pictureCode, shadesOf, withColors } from "./colors.util.ts";
 export { activeOf, dayOf, endOf, isWithin, nextStartOf, startOf, untilTomorrow } from "./dates.util.ts";
 export * from "./holiday.constant.ts";
+export { movedOn, NEW_PROGRESS, particlesOf } from "./particles.util.ts";
 export { piecesOf } from "./pieces.util.ts";
+export { HOLIDAY_STYLES, USUAL_CAPS, USUAL_EFFECT, USUAL_SPOTS } from "./styles.constant.ts";
+export { accentOf, capAt, decorOf, effectOf, imageOf, outfitsOf, shadeOf, spotOf, styleOf } from "./styles.util.ts";
