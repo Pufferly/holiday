@@ -1,4 +1,4 @@
-import type { CapShapes, HolidayDecor, HolidayEffect, HolidayOutfit, HolidayTheme, OutfitSpot } from "./holiday.interface.ts";
+import type { CapShapes, HolidayDecor, HolidayEffect, HolidayOutfit, HolidayTheme, OutfitSpot } from "../holiday/holiday.interface.ts";
 
 export interface HolidayStyle {
 	accent: string[];

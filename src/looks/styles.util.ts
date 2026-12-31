@@ -1,6 +1,7 @@
-import { darken, pictureCode, shadesOf } from "./colors.util.ts";
-import { CAP_SHAPES, HOLIDAY_OUTFITS } from "./holiday.constant.ts";
-import type { CapPlace, CapShape, Holiday, HolidayDecor, HolidayEffect, HolidayOutfit, HolidayPlace, OutfitSpot } from "./holiday.interface.ts";
+import { pictureCode } from "../colors/code-colors.util.ts";
+import { darken, shadesOf } from "../colors/colors.util.ts";
+import { CAP_SHAPES, HOLIDAY_OUTFITS } from "../holiday/holiday.constant.ts";
+import type { CapPlace, CapShape, Holiday, HolidayDecor, HolidayEffect, HolidayOutfit, HolidayPlace, OutfitSpot } from "../holiday/holiday.interface.ts";
 import { HOLIDAY_STYLES, USUAL_CAPS, USUAL_SPOTS } from "./styles.constant.ts";
 import type { HolidayStyle } from "./styles.constant.ts";
 
@@ -10,12 +11,12 @@ const WHITE_SHADE = "#BFE3FB";
 type Styled = Pick<Holiday, "theme" | "decor">;
 type WithPictures = Pick<Holiday, "elements">;
 
-export interface PlacedCap {
+interface CapColors {
 	color: string;
 	shade: string;
-	shape: CapShape | null;
-	picture: string | null;
 }
+
+export type PlacedCap = CapColors & ({ shape: CapShape; picture: null } | { shape: null; picture: string })
 
 export interface ShownEffect {
 	effect: HolidayEffect | null;

@@ -1,4 +1,4 @@
-import type { CapShape } from "./holiday.interface.ts";
+import type { CapShape } from "../holiday/holiday.interface.ts";
 
 export type CapSize = "small" | "medium" | "large";
 

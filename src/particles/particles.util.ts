@@ -1,4 +1,4 @@
-import type { HolidayEffect } from "./holiday.interface.ts";
+import type { HolidayEffect } from "../holiday/holiday.interface.ts";
 
 const ALONG_STEP = 0.7548776662;
 const ACROSS_STEP = 0.569840291;

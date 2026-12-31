@@ -1,4 +1,4 @@
-import type { HolidayDates } from "./holiday.interface.ts";
+import type { HolidayDates } from "../holiday/holiday.interface.ts";
 
 export type HolidayClock = "local" | "utc";
 

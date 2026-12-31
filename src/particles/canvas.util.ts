@@ -1,4 +1,4 @@
-import type { HolidayEffect } from "./holiday.interface.ts";
+import type { HolidayEffect } from "../holiday/holiday.interface.ts";
 import { movedOn, particlesOf } from "./particles.util.ts";
 import type { EffectProgress } from "./particles.util.ts";
 

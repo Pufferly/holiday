@@ -1,6 +1,8 @@
 import { bendPath } from "./bend-path.util.ts";
 import type { Cap, CapCard } from "./cap.interface.ts";
-import { capPath, hugInset, isHugging, shadeOffset } from "./cap-path.util.ts";
+import { capPath, isHugging } from "./cap-path.util.ts";
+import { hugInset } from "./shapes/ends.util.ts";
+import { SIZES } from "./shapes/sizes.constant.ts";
 
 const PILL_RADIUS = 20;
 const PILL_START = -3;
@@ -24,5 +26,5 @@ export const capOf = ({ width: cardWidth, radius, size, shape, overhang }: CapCa
 	const start = isBent ? PILL_START : flatStart;
 	const width = round(cardWidth - start * 2);
 	const path = capPath(width, radius, size, shape);
-	return { path: isBent ? bendPath(path, start, cardWidth, radius) : path, start, width, shade: shadeOffset(size) }
+	return { path: isBent ? bendPath(path, start, cardWidth, radius) : path, start, width, shade: SIZES[size].shade }
 }
