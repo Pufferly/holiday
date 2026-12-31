@@ -1,0 +1,9 @@
+export const HOLIDAY_THEMES = ["winter"] as const;
+export const HOLIDAY_PLACES = ["site-icon", "logo", "mark", "boat", "effect", "hat", "bow"] as const;
+export const HOLIDAY_SURFACES = ["water", "ice", "own"] as const;
+export const HOLIDAY_OUTFITS = ["hat", "bow"] as const;
+export const CAP_SHAPES = ["wave", "fringe", "icicles", "drips"] as const;
+export const CAP_PLACES = ["window", "account", "news", "player", "packs", "contacts", "support"] as const;
+export const EFFECT_KINDS = ["none", "snow", "code"] as const;
+export const EFFECT_WAYS = ["down", "up", "side"] as const;
+export const EFFECT_PLACES = ["home", "window", "bottom", "menu", "app-card", "app-menu", "support"] as const;

@@ -1,4 +1,5 @@
-import type { CapShape, CapSize } from "./cap.interface.ts";
+import type { CapSize } from "./cap.interface.ts";
+import type { CapShape } from "./holiday.interface.ts";
 
 const HILLS = [3, 12, 2, 11];
 const DROPS = [35, 40, 34, 37];

@@ -1,10 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { capOf } from "../src/index.ts";
-import type { CapShape, CapSize } from "../src/index.ts";
+import { CAP_SHAPES, capOf } from "../src/index.ts";
+import type { CapSize } from "../src/index.ts";
 
-const SHAPES: CapShape[] = ["wave", "fringe", "icicles", "drips"];
 const SIZES: CapSize[] = ["small", "medium", "large"];
-const cards = SHAPES.flatMap(shape => SIZES.flatMap(size => [0, 8, 12, 20, 45].flatMap(radius => [140, 300, 906].map(width => (
+const cards = CAP_SHAPES.flatMap(shape => SIZES.flatMap(size => [0, 8, 12, 20, 45].flatMap(radius => [140, 300, 906].map(width => (
 	{ shape, size, radius, width, overhang: 5 }
 )))));
 

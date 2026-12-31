@@ -1,4 +1,5 @@
-export type CapShape = "wave" | "fringe" | "icicles" | "drips";
+import type { CapShape } from "./holiday.interface.ts";
+
 export type CapSize = "small" | "medium" | "large";
 
 export interface CapCard {
