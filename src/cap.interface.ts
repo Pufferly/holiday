@@ -1,4 +1,4 @@
-export type CapShape = "wave" | "fringe" | "icicles";
+export type CapShape = "wave" | "fringe" | "icicles" | "drips";
 export type CapSize = "small" | "medium" | "large";
 
 export interface CapCard {

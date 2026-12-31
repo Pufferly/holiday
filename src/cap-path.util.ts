@@ -7,6 +7,8 @@ const FRINGE_HILLS = [5.2, 2.3, 3.6, 4.5, 3.7, 4, 2.5, 4.3, 1.7];
 const FRINGE_DROPS = [22.3, 22.6, 22.9, 21.7, 21.5, 22.8, 21.4, 21, 21.7, 20.8, 22.1, 21.2, 23.2, 23.4, 21.3];
 const FRINGE_RISES = [16.5, 16.2, 16.8, 15.3, 15.2, 16.7, 15.8, 14.6, 16.8, 15.2, 15.8, 15.6, 15.8, 15.5, 15.4];
 const ICICLES = [0.55, 1, 0.4, 0.75, 0.3, 0.9, 0.5];
+const DRIPS = [0.5, 1, 0.25, 0.7, 0.15, 0.85, 0.35];
+const DRIP_STRETCH = 1.4;
 
 const MIN_BEND = 8;
 const MAX_BEND = 20;
@@ -89,6 +91,19 @@ const iciclesOf = (start: number, length: number, size: CapSize): string => {
 	}).join("");
 }
 
+const dripsOf = (start: number, length: number, size: CapSize): string => {
+	const { icicleStep, icicleBase, icicleLength } = SIZES[size];
+	const count = Math.max(1, Math.round(length / icicleStep));
+	const step = length / count;
+	return Array.from({ length: count }, (_item, index) => {
+		const at = (part: number) => short(start - step * (index + part));
+		const tip = short(icicleBase + icicleLength * DRIP_STRETCH * DRIPS[index % DRIPS.length]);
+		const neck = short(icicleBase + (tip - icicleBase) * 0.5);
+		return `C${at(0.16)} ${icicleBase} ${at(0.22)} ${icicleBase} ${at(0.24)} ${neck}C${at(0.26)} ${tip} ${at(0.74)} ${tip} ${at(0.76)} ${neck}`
+			+ `C${at(0.78)} ${icicleBase} ${at(0.84)} ${icicleBase} ${at(1)} ${icicleBase}`;
+	}).join("");
+}
+
 const bendOf = (radius: number): number => Math.min(Math.max(radius, MIN_BEND), MAX_BEND);
 
 export const isHugging = (size: CapSize, shape: CapShape): boolean => size === "small" && shape !== "fringe";
@@ -143,13 +158,14 @@ export const capPath = (width: number, radius: number, size: CapSize, shape: Cap
 	const low = isWave ? 28 * part : icicleBase;
 	const { corner, start, right, left } = isHugging(size, shape) ? hugEnds(width, radius, top, low) : softEnds(width, size, isWave, top, low);
 	const length = width - 2 * corner;
+	const hangOf = shape === "drips" ? dripsOf : iciclesOf;
 	return [
 		start,
 		waves({ x: corner, y: top }, hillsOf(corner, length, hillStep, scaled(HILLS, part), top)),
 		right,
 		isWave
 			? waves({ x: width - corner, y: low }, dropsOf(width - corner, length, dropStep, scaled(DROPS, part), scaled(RISES, part), low))
-			: iciclesOf(width - corner, length, size),
+			: hangOf(width - corner, length, size),
 		left
 	].join("");
 }
